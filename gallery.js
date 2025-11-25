@@ -42,12 +42,12 @@ const places = [
 },
 { "place": "Dinosaur Island",
         "province": "Clark, Pampanga",
-        "description": "Calaruega Church is a beautiful retreat center and chapel located in Nasugbu, Batangas. Set amidst rolling hills and lush greenery, it is a popular destination for weddings, spiritual retreats, and those seeking tranquility away from the city.",
+        "description":  "Dinosaur Island is a themed amusement park located in Clark, Pampanga, featuring life-sized dinosaur replicas and interactive exhibits. It offers a fun and educational experience for families and dinosaur enthusiasts alike.",
         "picture": "pampanga.jpg"
 },
 { "place": "Windmill Farm",
         "province": "Pililla, Rizal",
-        "description": "Pilarilla Windmill Farm is a scenic location in Pililla, Rizal, known for its towering wind turbines set against the backdrop of Laguna de Bay and surrounding mountains. It offers picturesque views and is a popular spot for photography and nature walks.",
+        "description": "Windmill Farm is a scenic location in Pililla, Rizal, known for its towering wind turbines set against the backdrop of Laguna de Bay and surrounding mountains. It offers picturesque views and is a popular spot for photography and nature walks.",
         "picture": "windmill.jpg"
 },
 { "place": "Sea Spring Resort",
