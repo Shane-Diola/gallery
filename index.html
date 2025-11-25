@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Canada</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --text-primary: #000000;
+      --text-secondary: #444444;
+      --text-small: #777777;
+      --card-bg: #ffffff;
+      --navbar-bg: rgba(0, 0, 0, 0.4);
+    }
+
+    body {
+      background: linear-gradient(90deg, #ffffff, #ffffff, #ffffff);
+      margin: 0;
+      color: var(--text-primary);
+      scroll-behavior: smooth;
+      line-height: 1.7;
+      transition: all 0.3s ease;
+    }
+
+    * {
+      font-family: 'Poppins', sans-serif;
+    }
+
+    p {
+      text-align: justify;
+      color: var(--text-primary);
+    }
+
+    nav.navbar {
+      background: var(--navbar-bg);
+      backdrop-filter: blur(10px);
+      font-weight: 500;
+      height: 65px;
+      display: flex;
+      align-items: center;
+      transition: background 0.3s ease;
+    }
+
+    .navbar-brand {
+      letter-spacing: 1px;
+      font-weight: 600;
+    }
+
+    .nav-link {
+      color: #000000 !important;
+      transition: color 0.3s;
+      cursor: pointer;
+    }
+
+    .nav-link:hover {
+      color: #574f4f !important;
+    }
+
+    .logo-img {
+      height: 60px;
+      width: auto;
+      margin-right: 15px;
+      margin-left: -20px;
+      object-fit: contain;
+      cursor: pointer;
+    }
+
+    .nav-item {
+      margin-left: 15px;
+    }
+
+    .gallery-container {
+      text-align: center;
+      width: 95%;
+      max-width: 1400px;
+      margin: 0 auto 100px auto;
+      padding-top: 110px;
+    }
+
+    .title {
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--text-primary);
+    }
+
+    .subtitle {
+      font-size: 15px;
+      color: var(--text-secondary);
+      margin-bottom: 40px;
+    }
+
+    .gallery {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 75px;
+    }
+
+    .gallery img {
+      width: 180px;
+      border-radius: 10px;
+    }
+
+    .card {
+      width: 230px;
+      height: 380px;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+      transition: 0.4s ease;
+      background: var(--card-bg);
+    }
+
+    .center-card {
+      width: 300px;
+      height: 450px;
+      transform: scale(1.05);
+    }
+
+    .left-1 {
+      transform: rotateY(20deg) translateY(10px);
+      opacity: 0.9;
+    }
+
+    .right-1 {
+      transform: rotateY(-20deg) translateY(10px);
+      opacity: 0.9;
+    }
+
+    .card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .places-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 25px;
+      padding: 10px;
+      margin-top: 50px;
+    }
+
+    .place-card {
+      background: var(--card-bg);
+      border-radius: 18px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+      overflow: hidden;
+      transition: 0.3s ease;
+      cursor: pointer;
+    }
+
+    .place-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .place-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .place-info {
+      padding: 15px;
+      text-align: left;
+    }
+
+    .place-info h3 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .place-info small {
+      color: var(--text-small);
+    }
+
+    .description {
+      max-width: 900px;
+      margin: 0 auto 40px auto;
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      text-align: justify;
+    }
+
+    .modal-content {
+      background: linear-gradient(90deg, #ffffff, #ffffff, #ffffff);
+      color: var(--text-primary);
+    }
+
+    .modal-title {
+      font-weight: 700;
+    }
+
+    body.dark-mode {
+      background: #121212;
+      --text-primary: #ffffff;
+      --text-secondary: #dddddd;
+      --text-small: #bbbbbb;
+      --card-bg: #1e1e1e;
+      --navbar-bg: rgba(30, 30, 30, 0.8);
+    }
+
+    body.dark-mode nav.navbar {
+      background: rgba(123, 105, 105, 0.8);
+    }
+
+    body.dark-mode .nav-link {
+      color: #ffffff !important;
+    }
+
+    body.dark-mode .place-card,
+    body.dark-mode .card,
+    body.dark-mode .modal-content {
+      background: var(--card-bg);
+      color: var(--text-primary);
+      box-shadow: 0 10px 25px rgba(255, 255, 255, 0.05);
+    }
+
+    .top-title {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 32px;
+      text-align: center;
+      color: var(--text-primary);
+      line-height: 1.3;
+      padding-top: 80px;
+      letter-spacing: 0.5px;
+    }
+
+    h2 {
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.2rem;
+      color: #555;
+      line-height: 1.6;
+      text-align: center;
+      margin-top: 20px;
+      margin-bottom: 40px;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+
+    footer {
+      background: rgba(163, 139, 139, 0.2);
+      padding: 1rem 0;
+      text-align: center;
+      color: #695a5a;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+
+<body>
+  <nav class="navbar navbar-expand-lg fixed-top navbar-dark">
+    <div class="container">
+      <a href="#home"><img src="logo.png" alt="Logo" class="logo-img"></a>
+      <a class="navbar-brand fw-bold text-white" href="#home"></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#placesGrid">Places</a></li>
+          <li class="nav-item"> <a class="nav-link" href="#" id="theme-toggle">Dark Mode</a> </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="gallery-container">
+    <div class="title">A Dozen Horizons ୨୧</div>
+    <div class="subtitle">My Gallery</div>
+    <div class="container p-3 d-flex flex-column flex-md-row align-items-start justify-content-between">
+      <div class="gallery d-flex justify-content-center flex-wrap flex-md-nowrap mb-3 mb-md-0"
+        style="flex: 1; gap: 0.5rem;">
+        <div class="card left-1 m-1" style="flex: 1 1 30%; min-width: 100px;">
+          <img src="littlebora.jpg" class="img-fluid">
+        </div>
+        <div class="card center-card m-1" style="flex: 1 1 30%; min-width: 100px;">
+          <img src="boracay.jpg" class="img-fluid">
+        </div>
+        <div class="card right-1 m-1" style="flex: 1 1 30%; min-width: 100px;">
+          <img src="bluecoral.jpg" class="img-fluid">
+        </div>
+      </div>
+    </div>
+
+    <h2>
+      "These places have truly filled my heart with joy. From the breathtaking views to the delicious food and the warm,
+      inviting atmosphere, each destination is something I’ve longed to explore and experience fully."
+    </h2>
+
+    <h1 class="top-title">Exploring the Philippines: 12 Unforgettable Journeys</h1>
+    <div class="places-grid" id="placesGrid" style="padding-top: 100px; margin-top: -70px;"></div>
+  </div>
+
+  <div class="modal fade" id="placeModal" tabindex="-1" aria-labelledby="placeModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-md">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="placeModalLabel"></h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body text-center">
+          <img id="modalImage" src="" alt="" class="img-fluid mb-3" style="max-height:200px; border-radius:10px;">
+          <h6 id="modalProvince" class="mb-2"></h6>
+          <p id="modalDescription"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="gallery.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const grid = document.getElementById("placesGrid");
+    for (let i = 0; i < places.length; i++) {
+      const item = places[i];
+      const card = document.createElement("div");
+      card.classList.add("place-card");
+      card.innerHTML = `
+        <img src="${item.picture}" alt="${item.place}">
+        <div class="place-info">
+          <h3>${item.place}</h3>
+          <small>${item.province}</small>
+        </div>
+      `;
+      grid.appendChild(card);
+
+      card.addEventListener("click", () => {
+        document.getElementById("placeModalLabel").textContent = item.place;
+        document.getElementById("modalImage").src = item.picture;
+        document.getElementById("modalImage").alt = item.place;
+        document.getElementById("modalProvince").textContent = item.province;
+        document.getElementById("modalDescription").textContent = item.description;
+        const modal = new bootstrap.Modal(document.getElementById('placeModal'));
+        modal.show();
+      });
+    }
+
+    const toggle = document.getElementById('theme-toggle');
+    toggle.addEventListener('click', function (e) {
+      e.preventDefault();
+      document.body.classList.toggle('dark-mode');
+      toggle.textContent = document.body.classList.contains('dark-mode') ? 'Light Mode' : 'Dark Mode';
+    });
+
+    const placesLink = document.querySelector('a.nav-link[href="#placesGrid"]');
+    const topTitle = document.querySelector('.top-title');
+    placesLink.addEventListener('click', function (e) {
+      e.preventDefault();
+      topTitle.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  </script>
+
+  <footer> © 2025 Shane B. Diola | All Rights Reserved </footer>
+</body>
+
+</html>
