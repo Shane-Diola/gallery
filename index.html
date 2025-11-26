@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Canada</title>
+  <title>Shane's Gallery</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
@@ -35,13 +35,9 @@
     }
 
     nav.navbar {
-      background: var(--navbar-bg);
+      background: rgba(0, 0, 0, 0.4);
       backdrop-filter: blur(10px);
       font-weight: 500;
-      height: 65px;
-      display: flex;
-      align-items: center;
-      transition: background 0.3s ease;
     }
 
     .navbar-brand {
@@ -50,13 +46,13 @@
     }
 
     .nav-link {
-      color: #000000 !important;
+      color: #fff !important;
       transition: color 0.3s;
       cursor: pointer;
     }
 
     .nav-link:hover {
-      color: #574f4f !important;
+      color: #ffb6c1 !important;
     }
 
     .logo-img {
@@ -97,14 +93,31 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: 10px;
-      margin-bottom: 75px;
+      gap: 0;
+      margin: 0;
+      background: none;
+      padding: 0;
     }
 
-    .gallery img {
-      width: 180px;
-      border-radius: 10px;
+    .gallery .card {
+      flex: 1 1 auto;
+      margin: 0;
+      border: none;
+      border-radius: 15px;
+      background: none;
+      overflow: hidden;
     }
+
+    .gallery .card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 15px;
+      display: block;
+      background: none;
+    }
+
+
 
     .card {
       width: 230px;
@@ -135,8 +148,10 @@
     .card img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
+      background: none;
     }
+
 
     .places-grid {
       display: grid;
@@ -273,6 +288,7 @@
         <ul class="navbar-nav">
           <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
           <li class="nav-item"><a class="nav-link" href="#placesGrid">Places</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
           <li class="nav-item"> <a class="nav-link" href="#" id="theme-toggle">Dark Mode</a> </li>
         </ul>
       </div>
@@ -364,6 +380,23 @@
       topTitle.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   </script>
+<section id="about" class="mt-5 mb-5">
+  <div class="container py-3 overview-container" style="text-align: justify;">
+    <h2 class="section-title mb-3" style="font-size: 32px; font-weight: bold; font-style: normal; color: rgb(152, 146, 146); text-align: center;">
+      DISCOVER
+    </h2>
+    <p style="font-size: 1.1rem; line-height: 1.8;">
+      The <b>Philippines</b> is a vibrant and diverse country, shaped by its rich history, culture, and natural
+      beauty. From the stunning beaches of Boracay and Batangas to the breathtaking places in Baguio and the
+      bustling streets in Laguna, each place offers unique experiences. Over time, these destinations have become
+      symbols of Filipino heritage, hospitality, and resilience. Visiting these places allows one to appreciate
+      the country's traditions, landscapes, and the warmth of its people.
+    </p>
+  </div>
+</section>
+
+
+
 
   <footer> © 2025 Shane B. Diola | All Rights Reserved </footer>
 </body>
